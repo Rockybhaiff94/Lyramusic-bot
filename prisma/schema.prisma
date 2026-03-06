@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  discordId    String        @id @unique
+  spotifyId    String?       @unique
+  accessToken  String?
+  refreshToken String?
+  tokenExpiry  DateTime?
+  linkedAt     DateTime?
+  spotifyCache SpotifyCache?
+}
+
+model SpotifyCache {
+  id           String   @id @default(cuid())
+  discordId    String   @unique
+  likedSongs   Json?    @default("[]")
+  playlists    Json?    @default("[]")
+  savedAlbums  Json?    @default("[]")
+  topTracks    Json?    @default("[]")
+  topArtists   Json?    @default("[]")
+  lastUpdated  DateTime @default(now())
+
+  user User @relation(fields: [discordId], references: [discordId], onDelete: Cascade)
+}
+
+model GuildConfig {
+  guildId   String   @id @unique
+  roleId    String
+  channelId String
+  keyword   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

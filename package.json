@@ -1,0 +1,40 @@
+{
+  "name": "lyramusic-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:server": "nodemon src/server/index.ts",
+    "dev:bot": "nodemon src/bot/index.ts",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:bot\"",
+    "build": "npx prisma generate && tsc",
+    "start": "concurrently \"node dist/server/index.js\" \"node dist/bot/index.js\"",
+    "deploy-commands": "ts-node src/bot/deploy-commands.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@discord-player/extractor": "^7.2.0",
+    "@prisma/client": "^5.22.0",
+    "axios": "^1.13.6",
+    "cors": "^2.8.6",
+    "discord-player": "^7.2.0",
+    "discord.js": "^14.25.1",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "ffmpeg-static": "^5.3.0",
+    "play-dl": "^1.9.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.5",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.14",
+    "prisma": "^5.22.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
